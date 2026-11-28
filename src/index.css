@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes marquee-rtl {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Each copy gets a large right-side gap so the sentence fully clears before repeating */
+.marquee-item {
+  padding-right: clamp(4rem, 20vw, 12rem);
+}
+
+.marquee-track {
+  animation: marquee-rtl 22s linear infinite;
+}
+
+/* Pause on hover — desktop (pointer device) only, never on mobile/touch */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@layer base {
+  :root {
+    /* Rajasthani/Indian Aesthetic - Warm earthy tones */
+    --background: 35 30% 97%;
+    --foreground: 25 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Terracotta primary */
+    --primary: 15 65% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Saffron/Gold secondary */
+    --secondary: 38 80% 55%;
+    --secondary-foreground: 25 30% 15%;
+
+    --muted: 35 20% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Deep gold accent */
+    --accent: 45 90% 50%;
+    --accent-foreground: 25 30% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 15 65% 50%;
+
+    --radius: 0.5rem;
+
+    /* Indian aesthetic tokens */
+    --terracotta: 15 65% 50%;
+    --saffron: 38 80% 55%;
+    --gold: 45 90% 50%;
+    --cream: 35 30% 97%;
+    --deep-brown: 25 30% 15%;
+    
+    /* Custom effects */
+    --hero-gradient: linear-gradient(135deg, hsl(15 65% 40% / 0.9), hsl(25 30% 20% / 0.85));
+    --card-shadow: 0 4px 20px hsl(25 30% 15% / 0.08);
+    --card-shadow-hover: 0 12px 35px hsl(25 30% 15% / 0.15);
+    --cta-glow: 0 4px 25px hsl(38 80% 55% / 0.5);
+    --ornament-gradient: linear-gradient(135deg, hsl(38 80% 55%), hsl(45 90% 50%));
+  }
+
+  .dark {
+    --background: 25 25% 6%; /* Darker background for better contrast */
+    --foreground: 35 30% 98%; /* Brighter text */
+    --card: 25 25% 12%; /* Slightly darker card to stand out less or more depth against bg */
+    --card-foreground: 35 30% 98%;
+    --popover: 25 25% 12%;
+    --popover-foreground: 35 30% 98%;
+    --primary: 15 65% 60%; /* Slightly more vibrant in dark mode */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 38 75% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 25 20% 16%;
+    --muted-foreground: 35 20% 75%; /* Much brighter for readibility */
+    --accent: 45 85% 55%;
+    --accent-foreground: 25 30% 15%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 25 20% 20%;
+    --input: 25 20% 20%;
+    --ring: 15 60% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+
+  .card-elevated {
+    box-shadow: var(--card-shadow);
+    @apply bg-card rounded-lg transition-all duration-300;
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .cta-glow {
+    box-shadow: var(--cta-glow);
+  }
+
+  /* Indian ornamental border */
+  .ornament-border {
+    @apply relative;
+  }
+  
+  .ornament-border::before {
+    content: '';
+    @apply absolute -top-1 left-1/2 -translate-x-1/2 w-24 h-1 rounded-full;
+    background: var(--ornament-gradient);
+  }
+
+  /* Decorative line */
+  .decorative-line {
+    @apply relative inline-block;
+  }
+  
+  .decorative-line::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-full h-0.5 rounded-full bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+
+  /* Scroll animations */
+  .scroll-fade-up {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+  
+  .scroll-fade-up.visible {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .scroll-fade-in {
+    @apply opacity-0 transition-opacity duration-700 ease-out;
+  }
+  
+  .scroll-fade-in.visible {
+    @apply opacity-100;
+  }
+
+  .scroll-scale {
+    @apply opacity-0 scale-95 transition-all duration-500 ease-out;
+  }
+  
+  .scroll-scale.visible {
+    @apply opacity-100 scale-100;
+  }
+
+  /* Glassmorphism */
+  .glass {
+    @apply backdrop-blur-[10px] bg-card/10 border border-background/20;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-[12px] bg-background/10 border border-background/25 shadow-lg;
+  }
+
+  /* Text glow effect */
+  .text-glow {
+    text-shadow: 0 0 30px hsl(var(--background) / 0.5), 0 0 60px hsl(var(--background) / 0.3);
+  }
+
+  .text-glow-subtle {
+    text-shadow: 0 0 20px hsl(var(--background) / 0.4);
+  }
+
+  /* Vignette overlay */
+  .vignette {
+    background: radial-gradient(ellipse at center, transparent 0%, transparent 50%, hsl(var(--foreground) / 0.3) 100%);
+  }
+
+  /* Architectural grid texture */
+  /* Rajasthani patterns */
+  .rajasthani-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4a574' stroke-width='0.5' stroke-opacity='0.3'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='20'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Cpath d='M40 10 L40 70 M10 40 L70 40 M18 18 L62 62 M62 18 L18 62'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .rajasthani-jali {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c87c3e' fill-opacity='0.15'%3E%3Cpath d='M30 0 L35 15 L30 30 L25 15 Z M0 30 L15 25 L30 30 L15 35 Z M30 30 L35 45 L30 60 L25 45 Z M30 30 L45 25 L60 30 L45 35 Z'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .rajasthani-paisley {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e6a856' stroke-width='1' stroke-opacity='0.2'%3E%3Cpath d='M50 10 Q80 30 60 60 Q40 90 20 70 Q0 50 30 30 Q50 10 50 10'/%3E%3Ccircle cx='40' cy='45' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .rajasthani-border {
+    border-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--gold)), hsl(var(--secondary)), hsl(var(--primary))) 1;
+  }
+
+  .texture-grid {
+    background-image:
+      linear-gradient(45deg, hsl(var(--background) / 0.05) 1px, transparent 1px),
+      linear-gradient(-45deg, hsl(var(--background) / 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
+
+@layer components {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in-delay {
+    animation: fadeIn 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-up-delay {
+    animation: slideUp 0.6s ease-out 0.3s forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  /* Indian pattern overlay */
+  .pattern-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a574' fill-opacity='0.08'%3E%3Cpath d='M30 30c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10-10-4.5-10-10zm-20 0c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 10-10 10-10-4.5-10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Section divider */
+  .section-divider {
+    @apply w-full h-px bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 30s linear infinite;
+  width: max-content;
+}
